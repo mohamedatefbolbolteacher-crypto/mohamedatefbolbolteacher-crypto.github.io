@@ -566,6 +566,11 @@ html.js .reveal.in{opacity:1; transform:none}
   .site-head .nav a{white-space:nowrap}
 }
 
+@media (max-width:560px){
+  /* keep the nav on one clean row: drop the two links that are already in the footer */
+  .site-head .nav a:nth-child(n+6){display:none}
+}
+
 </style>
 </head>
 <body>
