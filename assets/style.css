@@ -577,7 +577,8 @@ a.t1-link.t1-wa:hover{background:rgba(37,211,102,.16); border-color:#25D366}
 /* قسم الأخبار مجاني بالكامل — مفيش أي دعوة للدفع أو واتساب جوه الصفحة */
 [data-route="news"] .fab,
 [data-route="news"] .site-head .head-in > .btn-gold,
-[data-route="news"] .site-foot .foot-wa{display:none !important}
+[data-route="news"] .site-foot .foot-wa,
+[data-route="news"] .foot-col a[href^="https://wa.me"]{display:none !important}
 
 /* أزرار واتساب: شكل أخضر واضح */
 a.btn.btn-wa,button.btn-wa{border:1.5px dashed #25D366 !important; background:rgba(37,211,102,.12) !important; color:#0E2A47 !important}
