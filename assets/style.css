@@ -568,3 +568,8 @@ a.chip{text-decoration:none; cursor:pointer}
 a.chip:hover{border-color:var(--gold); background:rgba(201,164,76,.16)}
 .chip-lg{font-size:13px; padding:7px 14px}
 .chips-lg{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+
+/* لينكات الطلب على واتساب — شكل مختلف عن لينكات المعاينة */
+a.t1-link.t1-wa{border-style:dashed; border-color:rgba(37,211,102,.55); background:rgba(37,211,102,.08)}
+a.t1-link.t1-wa:hover{background:rgba(37,211,102,.16); border-color:#25D366}
+.t1-wa-t{display:inline-flex; align-items:center; gap:4px; margin-inline-start:6px; font-size:11.5px; font-weight:700; color:#1a8f4c}
