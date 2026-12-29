@@ -1015,8 +1015,9 @@ document.addEventListener('click', function(e){
     var a = document.querySelector('.site-foot a[data-pv]');
     if (!a) return;
     c = c || cur();
-    var m = /^(?:grade|les)-([a-z0-9]+)$/.exec(c.key || '');
-    a.setAttribute('href', m ? ('/index.html#/p/' + m[1]) : '/index.html#/grades');
+    var m = /^(?:grade|les|prev)-([a-z0-9]+)(?:-|$)/.exec(c.key || '');
+    var slug = (m && m[1] !== 'nile') ? m[1] : null;
+    a.setAttribute('href', slug ? ('/index.html#/p/' + slug) : '/index.html#/grades');
   }
   window.addEventListener('hashchange', render);
   render();
