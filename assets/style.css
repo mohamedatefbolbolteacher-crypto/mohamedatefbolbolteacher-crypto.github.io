@@ -628,3 +628,7 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 .prow{font-weight:700}
 .pinc{font-size:12.5px; line-height:1.6; color:#5b6b7e; font-weight:600}
 .pcard-hot .pinc{color:#c7d5e6}
+
+.nav a.nav-hot{color:var(--gold-d); font-weight:800}
+.nav a.nav-hot::after{content:""; display:block; height:2px; background:var(--gold); border-radius:2px; margin-top:2px}
+.launch-count{display:inline-block; margin-top:8px; padding:5px 12px; border-radius:999px; background:rgba(201,164,76,.18); border:1px solid rgba(201,164,76,.55); color:#6b4f16; font-weight:800; font-size:12.5px}
