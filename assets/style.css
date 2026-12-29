@@ -651,3 +651,38 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 }
 
 .lb-hint{margin-top:10px;font-size:12px;line-height:1.6;color:#C9A44C;font-weight:600;border-top:1px solid rgba(201,164,76,.28);padding-top:9px}
+
+/* --- باقات البكالوريا --- */
+.bac-note{margin-top:10px;background:rgba(201,164,76,.14);border:1px solid rgba(201,164,76,.45);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.8;color:#6b4f16}
+.bac-note b{color:#4a3608}
+.bacbox{background:#0E2A47;color:#fff;border:1.5px solid #C9A44C;border-radius:20px;padding:22px;display:grid;gap:14px}
+.bac-tag{display:inline-block;font-size:12px;background:#C9A44C;color:#0E2A47;border-radius:99px;padding:4px 12px;font-weight:700}
+.bacbox h3{margin:10px 0 6px;font-size:24px;color:#fff}
+.bacbox p{margin:0;font-size:14px;line-height:1.9;color:#E8EEF6}
+.bacbox-p{display:flex;gap:10px;flex-wrap:wrap}
+.bacbox-p div{flex:1 1 160px;background:rgba(255,255,255,.07);border:1px solid rgba(201,164,76,.4);border-radius:14px;padding:12px 14px;text-align:center}
+.bacbox-p s{color:#9fb2c8;font-size:14px}
+.bacbox-p b{color:#E6CC8A;font-size:26px;margin:0 4px}
+.bacbox-p i{display:block;font-style:normal;font-size:12px;color:#C6D1E0;margin-top:4px}
+.bacbox .bac-note{background:rgba(201,164,76,.16);color:#F0E3C2;border-color:rgba(201,164,76,.4)}
+.bp-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.bpcard{position:relative;background:#fff;border:1.5px solid #E3D9C4;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.bpcard-hot{border-color:#C9A44C;box-shadow:0 12px 34px rgba(14,42,71,.12)}
+.bp-tag{position:absolute;top:-12px;inset-inline-start:16px;background:#C9A44C;color:#0E2A47;font-size:12px;font-weight:700;border-radius:99px;padding:4px 12px}
+.bpcard h3{margin:0;font-size:20px;color:#0E2A47}
+.bpdesc{margin:0;font-size:13.5px;line-height:1.8;color:#41546b}
+.bprice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bprice .p-old{color:#9aa7b6;font-size:16px}
+.bprice .p-new{color:#0E2A47;font-size:30px;font-weight:800}
+.bprice .p-cur{color:#41546b;font-size:14px}
+.bprice i{font-style:normal;font-size:12px;background:rgba(201,164,76,.18);color:#6b4f16;border-radius:99px;padding:3px 10px;font-weight:700}
+.bpitems{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bpitems li{background:#F7F1E3;border:1px solid #E3D9C4;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.6;color:#0E2A47}
+.bpitems li b{display:block;font-size:13.5px;margin-bottom:2px}
+.bpitems li span{color:#41546b}
+.bactable{display:grid;gap:2px;background:#E3D9C4;border:1px solid #E3D9C4;border-radius:14px;overflow:hidden}
+.bactable-r{display:grid;grid-template-columns:1fr 90px 90px;background:#fff;padding:11px 14px;font-size:13.5px;color:#0E2A47;gap:6px}
+.bactable-r span:not(:first-child){text-align:center;font-weight:700}
+.bactable-h{background:#0E2A47;color:#fff;font-weight:700}
+.bactable-h span{color:#fff}
+@media (max-width:520px){.bactable-r{grid-template-columns:1fr 64px 64px;font-size:12.5px;padding:9px 10px}}
