@@ -1054,12 +1054,12 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   <button id="pwaClose" type="button" class="pwa-x" aria-label="إخفاء">×</button>
 </div>
 <style>
-.pwa-bar{position:fixed;left:14px;bottom:70px;z-index:69;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #C9A44C;border-radius:99px;padding:4px 6px 4px 4px;box-shadow:0 6px 18px rgba(14,42,71,.18)}
+.pwa-bar{position:fixed;left:14px;bottom:12px;z-index:69;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #C9A44C;border-radius:99px;padding:4px 6px 4px 4px;box-shadow:0 6px 18px rgba(14,42,71,.18)}
 .pwa-btn{display:inline-flex;align-items:center;gap:7px;border:0;background:#0E2A47;color:#fff;border-radius:99px;padding:9px 14px;font:700 13px/1 "Noto Sans Arabic",system-ui,sans-serif;cursor:pointer}
 .pwa-btn:hover{background:#14395e}
 .pwa-x{border:0;background:transparent;color:#6b7c8f;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
 .pwa-ios .pwa-x{position:absolute;left:8px;top:8px}
-@media(max-width:640px){.pwa-bar{bottom:66px}.pwa-btn{font-size:12.5px;padding:8px 12px}}
+@media(max-width:640px){.pwa-bar{bottom:12px}.pwa-btn{font-size:12.5px;padding:8px 12px}}
 @media(display-mode:standalone){.pwa-bar,</style>
 <script>
 (function(){
@@ -1101,9 +1101,20 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault(); deferred=e;
     if (!standalone() && localStorage.getItem(KEY) !== '1' && deferred) {
-      bar.hidden = false;
-      // شريط التثبيت ميقعدش فوق الكروت — بيختفي لوحده بعد 15 ثانية
-      setTimeout(function(){ bar.hidden = true; }, 15000);
+      var shown=false;
+      var show=function(){
+        if (shown) return; shown=true;
+        bar.hidden=false;
+        setTimeout(function(){ bar.hidden = true; }, 15000);
+      };
+      var onScroll=function(){
+        if ((window.scrollY || window.pageYOffset || 0) > 700) {
+          window.removeEventListener('scroll', onScroll);
+          show();
+        }
+      };
+      if ((window.scrollY || window.pageYOffset || 0) > 700) { show(); }
+      else { window.addEventListener('scroll', onScroll, {passive:true}); }
     }
   });
   btn.addEventListener('click', function(){
