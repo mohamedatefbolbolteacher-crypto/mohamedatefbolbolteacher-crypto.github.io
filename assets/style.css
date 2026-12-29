@@ -632,3 +632,20 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 .nav a.nav-hot{color:var(--gold-d); font-weight:800}
 .nav a.nav-hot::after{content:""; display:block; height:2px; background:var(--gold); border-radius:2px; margin-top:2px}
 .launch-count{display:inline-block; margin-top:8px; padding:5px 12px; border-radius:999px; background:rgba(201,164,76,.18); border:1px solid rgba(201,164,76,.55); color:#6b4f16; font-weight:800; font-size:12.5px}
+
+/* --- قفل المحتوى المدفوع بعد أول ٣ صفحات --- */
+.lock-box{margin-top:14px;background:#0E2A47;color:#fff;border:1.5px solid rgba(201,164,76,.55);border-radius:16px;padding:18px 16px;text-align:center}
+.lock-box .lb-ic{font-size:22px;line-height:1;margin-bottom:6px}
+.lock-box .lb-h{font:800 16px/1.4 "Noto Sans Arabic",system-ui,sans-serif;color:#E6CC8A;margin-bottom:6px}
+.lock-box p{margin:0 0 12px;font-size:13px;line-height:1.7;color:#dbe4f0}
+.lock-box .order-stack{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.lock-box .btn-gold{justify-content:center}
+.lock-box .order-alt{color:#E6CC8A;text-align:center;font-size:13px}
+
+/* --- ٣٩٠px: العناصر العائمة متغطيش المحتوى --- */
+@media (max-width:640px){
+  .fab{display:none !important}
+  .pwa-bar{left:8px; right:8px; bottom:8px; border-radius:14px; justify-content:space-between}
+  body{padding-bottom:72px}
+  .site-foot{padding-bottom:76px !important}
+}
