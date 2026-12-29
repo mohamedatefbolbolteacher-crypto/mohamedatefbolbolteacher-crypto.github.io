@@ -85,3 +85,13 @@ document.addEventListener('click', function(e){
     window.scrollTo({top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   });
 })();
+
+// accordions: one guaranteed toggle per click (also for synthetic clicks)
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  var s = t && t.closest ? t.closest('.t1acc > summary') : null;
+  if (!s) return;
+  e.preventDefault();
+  var d = s.parentNode;
+  d.open = !d.open;
+});
