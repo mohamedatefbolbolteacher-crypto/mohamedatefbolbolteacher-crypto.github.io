@@ -746,3 +746,9 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 @media (min-width:1600px){
   .head-in > .soc-head{display:flex}
 }
+
+/* على الموبايل: منيو الموقع بيبان كامل — الزراير الجانبية بتختفي */
+@media(max-width:900px){
+  .site-head .head-free, .site-head .head-form{display:none!important}
+  .site-head .head-in{flex-wrap:wrap; row-gap:4px}
+}
