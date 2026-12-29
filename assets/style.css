@@ -700,3 +700,16 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 .prow2 span{color:#0E2A47;font-weight:800;font-size:20px}
 .prow2 span s{color:#9aa7b6;font-size:14px;font-weight:400;margin-inline-end:6px}
 .prow2 i{flex-basis:100%;font-style:normal;color:#41546b;font-size:13px;line-height:1.7}
+
+.exam-bar{background:linear-gradient(90deg,#C9A44C,#E6CC8A);color:#0E2A47}
+.exam-bar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:9px}
+.eb-txt{font-size:14px;font-weight:700}
+.eb-txt b{font-weight:800}
+.eb-btn{background:#0E2A47;color:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.eb-btn:hover{background:#14395e}
+@media (max-width:520px){.exam-bar-in{padding-block:8px}.eb-txt{font-size:12.5px}.eb-btn{padding:6px 11px;font-size:12px}}
+.rev3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rev3-c{background:#fff;border:1.5px solid #E3D9C4;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rev3-c b{color:#0E2A47;font-size:16px}
+.rev3-c span{color:#41546b;font-size:13px;line-height:1.7;flex:1}
+.rev3-c .btn{align-self:flex-start}
