@@ -614,9 +614,9 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 .t1-link{flex-wrap:wrap; max-width:100%; text-align:start}
 .t1-wa-t{white-space:nowrap}
 @media (max-width:640px){
-  body{padding-bottom:78px}
+  .totop{display:none !important}
   .fab{width:46px; height:46px; inset-block-end:14px}
-  .totop{width:38px; height:38px; inset-block-end:70px}
+  .site-foot{padding-bottom:96px !important}
   .t1-wa-t{margin-inline-start:0; flex-basis:100%; margin-top:3px}
   .t1-link{padding:8px 11px; line-height:1.5}
   .sec{padding-block:26px}
