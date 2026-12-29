@@ -649,3 +649,5 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   body{padding-bottom:72px}
   .site-foot{padding-bottom:76px !important}
 }
+
+.lb-hint{margin-top:10px;font-size:12px;line-height:1.6;color:#C9A44C;font-weight:600;border-top:1px solid rgba(201,164,76,.28);padding-top:9px}
