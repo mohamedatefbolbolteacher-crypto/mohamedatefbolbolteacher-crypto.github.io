@@ -578,7 +578,9 @@ a.t1-link.t1-wa:hover{background:rgba(37,211,102,.16); border-color:#25D366}
 [data-route="news"] .fab,
 [data-route="news"] .site-head .head-in > .btn-gold,
 [data-route="news"] .site-foot .foot-wa,
-[data-route="news"] .foot-col a[href^="https://wa.me"]{display:none !important}
+[data-route="news"] .foot-col a[href^="https://wa.me"],
+[data-route="news"] .order-stack,
+[data-route="news"] .foot-col a.foot-order{display:none !important}
 
 /* أزرار واتساب: شكل أخضر واضح */
 a.btn.btn-wa,button.btn-wa{border:1.5px dashed #25D366 !important; background:rgba(37,211,102,.12) !important; color:#0E2A47 !important}
@@ -595,3 +597,13 @@ a.btn.btn-wa:hover{background:rgba(37,211,102,.22) !important; border-color:#1aa
 .seo-link:hover{border-color:var(--gold); background:rgba(201,164,76,.12)}
 .seealso-links{display:flex; flex-wrap:wrap; gap:10px}
 .seealso-h{font-size:17px; color:var(--navy); margin:0 0 10px}
+
+/* order alternative (Google Form) under WhatsApp buttons */
+.order-stack{display:inline-flex; flex-direction:column; align-items:center; gap:7px; vertical-align:top}
+.order-alt{display:inline-block; font-size:12.5px; line-height:1.5; color:inherit; opacity:.82; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; text-decoration-color:rgba(201,164,76,.75)}
+.order-alt:hover{opacity:1; color:var(--gold-d)}
+.cta-band .order-alt{color:#e9eef7}
+.cta-band .order-alt:hover{color:var(--gold)}
+.pcard .order-stack{display:flex; align-items:stretch}
+.pcard .order-alt{text-align:center}
+.foot-order{color:inherit}
