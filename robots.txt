@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /404.html
 
 Sitemap: https://mohamedatefbolbolteacher-crypto.github.io/sitemap.xml
