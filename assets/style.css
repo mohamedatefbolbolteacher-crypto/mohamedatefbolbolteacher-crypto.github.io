@@ -583,8 +583,8 @@ a.t1-link.t1-wa:hover{background:rgba(37,211,102,.16); border-color:#25D366}
 [data-route="news"] .foot-col a.foot-order{display:none !important}
 
 /* أزرار واتساب: شكل أخضر واضح */
-a.btn.btn-wa,button.btn-wa{border:1.5px dashed #25D366 !important; background:rgba(37,211,102,.12) !important; color:#0E2A47 !important}
-a.btn.btn-wa:hover{background:rgba(37,211,102,.22) !important; border-color:#1aa851 !important}
+a.btn.btn-wa,button.btn-wa{border:1.5px dashed #25D366 !important; background:#E9FFF1 !important; color:#0E2A47 !important}
+a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !important}
 .btn-wa-w{font-weight:800}
 
 /* صفحات البحث: نص مقروء + روابط داخلية */
