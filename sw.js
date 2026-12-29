@@ -3,7 +3,7 @@
    - أي لينك خارجي بيعدي للشبكة على طول ومش بيتعامل هنا
    - كل نسخة جديدة ليها اسم كاش جديد، والقديم بيتشال، والتحديث بيوصل من غير تعليق
 */
-const VERSION = 'db-v4';
+const VERSION = 'db-v5';
 const CACHE = 'dar-bolbol-' + VERSION;
 const SHELL = [
   '/',
@@ -53,6 +53,22 @@ self.addEventListener('fetch', (event) => {
       } catch (err) {
         const c = await caches.open(CACHE);
         return (await c.match('/index.html')) || (await c.match('/')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // الأخبار: شبكة الأول دايماً عشان الملف يتقرا fresh
+  if (url.pathname.indexOf('/data/') === 0) {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req, { cache: 'no-store' });
+        const c = await caches.open(CACHE);
+        c.put(req, fresh.clone());
+        return fresh;
+      } catch (err) {
+        const c = await caches.open(CACHE);
+        return (await c.match(req)) || Response.error();
       }
     })());
     return;
