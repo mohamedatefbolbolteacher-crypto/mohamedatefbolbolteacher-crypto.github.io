@@ -443,7 +443,7 @@ html.js .reveal.in{opacity:1; transform:none}
 
 .icard-ic svg{width:19px; height:19px}
 
-.totop{position:fixed; inset-block-end:22px; inset-inline-end:22px; width:46px; height:46px; border-radius:50%;
+.totop{position:fixed; inset-block-end:88px; inset-inline-start:22px; inset-inline-end:auto; width:46px; height:46px; border-radius:50%;
   display:grid; place-items:center; background:var(--navy); color:var(--gold-l); border:1px solid rgba(201,164,76,.5);
   box-shadow:0 10px 24px rgba(8,26,48,.28); z-index:60; opacity:0; pointer-events:none;
   transform:translateY(8px); transition:opacity .28s ease, transform .28s ease, background .28s ease}
@@ -454,7 +454,7 @@ html.js .reveal.in{opacity:1; transform:none}
   .about-img{max-width:300px}
   .scard{flex:0 0 190px}
   .scard img{height:250px}
-  .totop{width:42px; height:42px; inset-block-end:16px; inset-inline-end:14px}
+  .totop{width:42px; height:42px; inset-block-end:74px; inset-inline-start:12px; inset-inline-end:auto}
 }
 
 .foot-col a[dir="ltr"]{display:block; direction:ltr; text-align:right}
@@ -542,8 +542,8 @@ html.js .reveal.in{opacity:1; transform:none}
 }
 
 @media (max-width:560px){
-  /* keep the nav on one clean row: drop the two links that are already in the footer */
-  .site-head .nav a:nth-child(n+6){display:none}
+  /* كل لينكات الناف بار تفضل موجودة، والناف بيسحب أفقي */
+  .site-head .nav{padding-block-end:10px}
 }
 @media (max-width:560px){
   .fab{width:48px; height:48px; inset-block-end:14px; inset-inline-start:12px}
@@ -559,3 +559,9 @@ a.lcard:hover,a.icard:hover{border-color:var(--gold)}
 .pv-strip .pv-a{flex:0 0 auto;display:block;line-height:0}
 .pv-strip .pv-a img{transition:transform .25s ease}
 .pv-strip .pv-a:hover img{transform:translateY(-2px)}
+
+/* الشيبس بقت لينكات حقيقية */
+a.chip{text-decoration:none; cursor:pointer}
+a.chip:hover{border-color:var(--gold); background:rgba(201,164,76,.16)}
+.chip-lg{font-size:13px; padding:7px 14px}
+.chips-lg{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}

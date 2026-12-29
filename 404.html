@@ -6,6 +6,7 @@
   var p = location.pathname.replace(/\/+$/, '');
   var m = p.match(/^\/grade\/([\w-]+)\.html$/);   if (m) { location.replace('/#/g/' + m[1]); return; }
   m = p.match(/^\/preview\/([\w-]+)\.html$/);       if (m) { location.replace('/#/p/' + m[1]); return; }
+  m = p.match(/^\/lesson\/([\w-]+)\/(\d+)\.html$/); if (m) { location.replace('/#/l/' + m[1] + '/' + m[2]); return; }
   m = p.match(/^\/(term1|nile|about|faq|credits)(\.html)?$/); if (m) { location.replace('/#/' + m[1]); return; }
   location.replace('/');
 })();
