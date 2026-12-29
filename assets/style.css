@@ -743,8 +743,9 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 @media (min-width:1280px){
   .head-in{max-width:1360px}
 }
-@media (min-width:1600px){
-  .head-in > .soc-head{display:flex}
+@media (min-width:1200px){
+  .head-in > .soc-head{display:flex; gap:4px}
+  .head-in > .soc-head .soc-a{width:26px; height:26px}
 }
 
 /* على الموبايل: منيو الموقع بيبان كامل — الزراير الجانبية بتختفي */
@@ -760,8 +761,10 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 @media(max-width:1340px){
   .site-head .head-in{gap:10px}
   .site-head .nav{gap:11px; font-size:13.5px}
-  .site-head .soc-head{display:none}
   .site-head .head-free{display:none}
+}
+@media(max-width:1199px){
+  .site-head .soc-head{display:none!important}
 }
 @media(max-width:1100px){
   .site-head .nav{gap:9px; font-size:12.5px}
