@@ -767,3 +767,7 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   .site-head .nav{gap:9px; font-size:12.5px}
   .site-head .head-form{padding:7px 10px; font-size:12.5px}
 }
+
+/* عنصر سوشيال محجوز (تيليجرام) — أيقونة باهتة بدون لينك */
+.soc-soon{opacity:.55; cursor:default}
+.soc-row.soc-soon{pointer-events:none}
