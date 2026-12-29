@@ -3,7 +3,7 @@
    - أي لينك خارجي بيعدي للشبكة على طول ومش بيتعامل هنا
    - كل نسخة جديدة ليها اسم كاش جديد، والقديم بيتشال، والتحديث بيوصل من غير تعليق
 */
-const VERSION = 'db-v5';
+const VERSION = 'db-v6';
 const CACHE = 'dar-bolbol-' + VERSION;
 const SHELL = [
   '/',
