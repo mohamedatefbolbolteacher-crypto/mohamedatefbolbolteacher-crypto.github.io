@@ -1003,6 +1003,7 @@ document.addEventListener('click', function(e){
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', meta[1]);
     document.documentElement.setAttribute('data-route', c.key);
+    fixPv(c);
     if (window.__initPage) window.__initPage();
     if (c.anchor) {
       var t = document.getElementById(c.anchor);
@@ -1010,10 +1011,11 @@ document.addEventListener('click', function(e){
     }
     window.scrollTo(0, 0);
   }
-  function fixPv(){
+  function fixPv(c){
     var a = document.querySelector('.site-foot a[data-pv]');
     if (!a) return;
-    var c = cur(), m = /^(?:grade|les)-([a-z0-9]+)$/.exec(c.key || '');
+    c = c || cur();
+    var m = /^(?:grade|les)-([a-z0-9]+)$/.exec(c.key || '');
     a.setAttribute('href', m ? ('/index.html#/p/' + m[1]) : '/index.html#/grades');
   }
   window.addEventListener('hashchange', render);
