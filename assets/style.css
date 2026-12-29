@@ -631,7 +631,6 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 
 .nav a.nav-hot{color:var(--gold-d); font-weight:800}
 .nav a.nav-hot::after{content:""; display:block; height:2px; background:var(--gold); border-radius:2px; margin-top:2px}
-.launch-count{display:inline-block; margin-top:8px; padding:5px 12px; border-radius:999px; background:rgba(201,164,76,.18); border:1px solid rgba(201,164,76,.55); color:#6b4f16; font-weight:800; font-size:12.5px}
 
 /* --- قفل المحتوى المدفوع بعد أول ٣ صفحات --- */
 .lock-box{margin-top:14px;background:#0E2A47;color:#fff;border:1.5px solid rgba(201,164,76,.55);border-radius:16px;padding:18px 16px;text-align:center}
