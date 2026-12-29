@@ -578,3 +578,19 @@ a.t1-link.t1-wa:hover{background:rgba(37,211,102,.16); border-color:#25D366}
 [data-route="news"] .fab,
 [data-route="news"] .site-head .head-in > .btn-gold,
 [data-route="news"] .site-foot .foot-wa{display:none !important}
+
+/* أزرار واتساب: شكل أخضر واضح */
+a.btn.btn-wa,button.btn-wa{border:1.5px dashed #25D366 !important; background:rgba(37,211,102,.12) !important; color:#0E2A47 !important}
+a.btn.btn-wa:hover{background:rgba(37,211,102,.22) !important; border-color:#1aa851 !important}
+.btn-wa-w{font-weight:800}
+
+/* صفحات البحث: نص مقروء + روابط داخلية */
+.seo-prose{max-width:820px}
+.seo-prose h2{font-size:20px; color:var(--navy); margin:26px 0 8px}
+.seo-prose p{font-size:15.5px; line-height:2; color:#33475e; margin:0 0 12px}
+.seo-prose a{color:var(--gold-d); font-weight:700}
+.seo-links{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 6px}
+.seo-link{display:inline-block; padding:9px 14px; border:1px solid var(--line); border-radius:99px; background:var(--paper); color:var(--navy); font-size:13.5px; font-weight:700; text-decoration:none}
+.seo-link:hover{border-color:var(--gold); background:rgba(201,164,76,.12)}
+.seealso-links{display:flex; flex-wrap:wrap; gap:10px}
+.seealso-h{font-size:17px; color:var(--navy); margin:0 0 10px}
