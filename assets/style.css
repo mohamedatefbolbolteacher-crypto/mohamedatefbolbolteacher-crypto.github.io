@@ -741,6 +741,6 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 @media (min-width:1280px){
   .head-in{max-width:1360px}
 }
-@media (min-width:1440px){
+@media (min-width:1600px){
   .head-in > .soc-head{display:flex}
 }
