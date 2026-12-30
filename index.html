@@ -1092,10 +1092,10 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   }})();
 
 /* منتجات ليلة الامتحان — تظهر بعد وقت الافتتاح فقط */
-(function(){var n=document.querySelectorAll('[data-launch]');if(!n.length)return;
-function u(){var t=Date.now();for(var i=0;i<n.length;i++){var d=n[i].getAttribute('data-launch');
+(function(){function u(){var t=Date.now(),n=document.querySelectorAll('[data-launch]');
+for(var i=0;i<n.length;i++){var d=n[i].getAttribute('data-launch');
 if(d&&t>=Date.parse(d)){n[i].style.display='';n[i].removeAttribute('data-launch');}}}
-u();setInterval(u,30000);})();
+u();setInterval(u,5000);})();
 </script><div id="pwaBar" class="pwa-bar" hidden>
   <button id="pwaBtn" type="button" class="pwa-btn">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
