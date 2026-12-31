@@ -788,3 +788,6 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 /* ملاحظة حدود الباقة لصفوف معيّنة */
 .pkg-note{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#FFF6E0;border:1px solid #E7CF95;color:#0E2A47;font-size:14px;font-weight:600;line-height:1.7}
 .pinc i{display:block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:600;color:#7a6320}
+
+/* تنبيه مواعيد المديريات في الأخبار */
+.news-note{margin:10px 0 0;padding:8px 12px;border-radius:9px;background:#FFF6E0;border:1px solid #E7CF95;color:#5c4a12;font-size:13.5px;font-weight:700;line-height:1.6}
