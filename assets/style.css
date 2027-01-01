@@ -846,3 +846,5 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 .bs-uh{text-align:start}
 .bs-soontxt{font-size:11.5px;color:#9aa0a6}
 .sec .wrap .bs-uh,.bs-unit .bs-uh{text-align:start!important}
+.bs-ready{margin:6px 0 0;font-size:13.5px;color:#e7e3d6}
+.bs-ready b{color:#E8C87A}
