@@ -19,7 +19,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://mohamedatefbolbolteacher-crypto.github.io/contact.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://mohamedatefbolbolteacher-crypto.github.io/credits.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mohamedatefbolbolteacher-crypto.github.io/exams.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -167,6 +179,12 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mohamedatefbolbolteacher-crypto.github.io/grades.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://mohamedatefbolbolteacher-crypto.github.io/</loc>
@@ -890,6 +908,12 @@
   </url>
   <url>
     <loc>https://mohamedatefbolbolteacher-crypto.github.io/oral-bank-bac.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://mohamedatefbolbolteacher-crypto.github.io/packages.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
