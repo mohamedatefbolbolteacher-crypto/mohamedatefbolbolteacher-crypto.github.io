@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-d:#071426; --navy:#0B1A2E; --navy-l:#122A4C;
+    --gold:#C9A24A; --gold-l:#E8C87A; --cream:#F7EFDD; --line:rgba(201,162,74,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Kufi Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(180deg,var(--navy-d) 0%,var(--navy) 55%,var(--navy-l) 100%);
+    color:var(--cream);line-height:1.9;min-height:100vh;padding:0 0 60px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{text-align:center;padding:26px 0 10px}
+  .brand{font-weight:900;font-size:19px;color:var(--cream)}
+  .brand span{color:var(--gold-l)}
+  .en{font-size:10px;color:var(--gold);letter-spacing:2px;direction:ltr;margin-top:4px;font-family:system-ui,sans-serif}
+  .hook{display:inline-block;margin-top:16px;padding:6px 14px;border:1px solid rgba(232,200,122,.55);
+    border-radius:999px;background:rgba(201,162,74,.12);color:var(--gold-l);font-size:12.5px;font-weight:700;line-height:1.65;max-width:94%}
+  h1{font-size:26px;font-weight:900;color:var(--gold-l);margin:22px 0 6px;line-height:1.5}
+  .sub{font-size:14px;color:#C6D1E2}
+  .card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px}
+  .notice{border-color:rgba(232,200,122,.55);background:rgba(201,162,74,.10)}
+  .notice b{color:var(--gold-l)}
+  .notice ul{margin:8px 0 0;padding-inline-start:18px;font-size:13.5px;color:#E7E1D2}
+  .notice li{margin:4px 0}
+  .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    position:sticky;top:0;z-index:20;background:rgba(7,20,38,.94);padding:10px 0;margin-top:14px;
+    border-bottom:1px solid rgba(201,162,74,.22)}
+  .chip{font-size:12.5px;color:#C6D1E2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+    border-radius:999px;padding:4px 12px}
+  .chip b{color:var(--gold-l)}
+  h2{font-size:17px;color:var(--gold-l);margin:26px 0 4px;font-weight:700}
+  h2 small{display:block;font-size:12px;color:#93A3BC;font-weight:400;margin-top:2px}
+  .q{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px;margin-top:12px}
+  .qtop{display:flex;gap:9px;align-items:flex-start}
+  .q .num{flex:0 0 auto;display:inline-block;background:var(--gold);color:var(--navy-d);font-weight:900;
+    font-size:12px;border-radius:6px;padding:1px 8px}
+  .q .txt{font-size:15px;font-weight:600}
+  .opts{margin-top:10px;display:grid;gap:7px}
+  label.opt{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:8px 11px;font-size:14px;cursor:pointer}
+  label.opt:hover{border-color:rgba(201,162,74,.5)}
+  label.opt input{margin-top:7px;accent-color:var(--gold);flex:0 0 auto}
+  label.opt.correct{border-color:#4C9E6A;background:rgba(76,158,106,.16)}
+  label.opt.wrong{border-color:#C25B5B;background:rgba(194,91,91,.16)}
+  textarea{width:100%;min-height:96px;background:rgba(255,255,255,.05);color:var(--cream);
+    border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 22px;cursor:pointer;font-size:15px}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#0B1A2E;width:100%;margin-top:18px}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .result{display:none;border:1px solid rgba(232,200,122,.6);background:rgba(201,162,74,.12);
+    border-radius:14px;padding:16px;margin-top:18px}
+  .result.show{display:block}
+  .score{font-size:30px;font-weight:900;color:var(--gold-l)}
+  .score small{font-size:14px;color:#C6D1E2;font-weight:400}
+  .model{display:none;margin-top:12px;border-top:1px dashed rgba(232,200,122,.4);padding-top:12px}
+  .model.show{display:block}
+  .model h4{font-size:13px;color:var(--gold-l);font-weight:700;margin-bottom:6px}
+  .model .ans{font-size:13.5px;color:#E7E1D2;background:rgba(255,255,255,.05);border-radius:9px;padding:10px}
+  .model .src{font-size:11.5px;color:#93A3BC;margin-top:5px}
+  .pts{margin-top:10px;display:grid;gap:6px}
+  label.pt{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:8px 11px;cursor:pointer}
+  label.pt input{margin-top:6px;accent-color:var(--gold);flex:0 0 auto}
+  label.pt b{color:var(--gold-l);flex:0 0 auto;font-size:12px;background:rgba(201,162,74,.16);border-radius:6px;padding:0 7px}
+  .muted{font-size:12.5px;color:#93A3BC;margin-top:6px}
+  footer{text-align:center;margin-top:34px;font-size:12px;color:#7E8EA6}
+  @media(max-width:420px){h1{font-size:22px}.q .txt{font-size:14px}}
+</style>
+<title>دار بلبل | حكايات التاريخ — امتحان الوحدة الثالثة — بكالوريا</title>
+<meta name="description" content="دار بلبل | حكايات التاريخ — امتحان تدريبي مجاني على الوحدة الثالثة — البكالوريا المصرية، الصف الثاني الثانوي. تصحيح فوري وإجابة نموذجية — مذكرات ومراجعات دراسات اجتماعية.">
+<link rel="canonical" href="https://mohamedatefbolbolteacher-crypto.github.io/free-exam-bac-u3.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="محمد عاطف بلبل">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دار بلبل | حكايات التاريخ">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="دار بلبل | حكايات التاريخ — امتحان الوحدة الثالثة — بكالوريا">
+<meta property="og:description" content="دار بلبل | حكايات التاريخ — امتحان تدريبي مجاني على الوحدة الثالثة — البكالوريا المصرية، الصف الثاني الثانوي. تصحيح فوري وإجابة نموذجية — مذكرات ومراجعات دراسات اجتماعية.">
+<meta property="og:url" content="https://mohamedatefbolbolteacher-crypto.github.io/free-exam-bac-u3.html">
+<meta property="og:image" content="https://mohamedatefbolbolteacher-crypto.github.io/og-image.jpg">
+<meta property="og:image:alt" content="دار بلبل | حكايات التاريخ — أ. محمد عاطف بلبل">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دار بلبل | حكايات التاريخ — امتحان الوحدة الثالثة — بكالوريا">
+<meta name="twitter:description" content="دار بلبل | حكايات التاريخ — امتحان تدريبي مجاني على الوحدة الثالثة — البكالوريا المصرية، الصف الثاني الثانوي. تصحيح فوري وإجابة نموذجية — مذكرات ومراجعات دراسات اجتماعية.">
+<meta name="twitter:image" content="https://mohamedatefbolbolteacher-crypto.github.io/og-image.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#org",
+   "name": "دار بلبل | حكايات التاريخ",
+   "alternateName": [
+    "دار بلبل"
+   ],
+   "url": "https://mohamedatefbolbolteacher-crypto.github.io/",
+   "logo": "https://mohamedatefbolbolteacher-crypto.github.io/favicon.png",
+   "image": "https://mohamedatefbolbolteacher-crypto.github.io/og-image.jpg",
+   "description": "مذكرات ومراجعات دراسات اجتماعية وتاريخ: بوكليتات شرح وفيديوهات، ومذكرات مراجعة ونماذج امتحانات للصفوف اللي نزلت.",
+   "founder": {
+    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#person"
+   },
+   "areaServed": "EG",
+   "inLanguage": "ar",
+   "sameAs": [
+    "https://www.youtube.com/@MohamedAtefBolbol",
+    "https://www.facebook.com/profile.php?id=61597871936280",
+    "https://www.tiktok.com/@mohamed_atef_bolbol",
+    "https://www.instagram.com/mohamed.atef.bolbol/",
+    "https://www.threads.com/@mohamed.atef.bolbol",
+    "https://whatsapp.com/channel/0029Vb9eQrL42Dci9u357p1B"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#website",
+   "url": "https://mohamedatefbolbolteacher-crypto.github.io/",
+   "name": "دار بلبل | حكايات التاريخ",
+   "inLanguage": "ar",
+   "publisher": {
+    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#org"
+   },
+   "about": {
+    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#person",
+   "name": "محمد عاطف بلبل",
+   "alternateName": [
+    "Mohamed Atef Bolbol",
+    "محمد عاطف عرفات"
+   ],
+   "jobTitle": "مدرس دراسات اجتماعية وتاريخ",
+   "description": "مدرس دراسات اجتماعية وتاريخ للابتدائي والإعدادي والثانوي، أكتر من ست سنين تدريس في مدارس دولية وخاصة.",
+   "url": "https://mohamedatefbolbolteacher-crypto.github.io/about.html",
+   "image": "https://mohamedatefbolbolteacher-crypto.github.io/og-image.jpg",
+   "knowsAbout": [
+    "الدراسات الاجتماعية",
+    "التاريخ",
+    "الجغرافيا"
+   ],
+   "knowsLanguage": "ar",
+   "sameAs": [
+    "https://www.youtube.com/@MohamedAtefBolbol",
+    "https://www.facebook.com/profile.php?id=61597871936280",
+    "https://www.tiktok.com/@mohamed_atef_bolbol",
+    "https://www.instagram.com/mohamed.atef.bolbol/",
+    "https://www.threads.com/@mohamed.atef.bolbol",
+    "https://whatsapp.com/channel/0029Vb9eQrL42Dci9u357p1B"
+   ],
+   "worksFor": {
+    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://mohamedatefbolbolteacher-crypto.github.io/free-exam-bac-u3.html#page",
+   "url": "https://mohamedatefbolbolteacher-crypto.github.io/free-exam-bac-u3.html",
+   "name": "دار بلبل | حكايات التاريخ — امتحان الوحدة الثالثة — بكالوريا",
+   "description": "دار بلبل | حكايات التاريخ — امتحان تدريبي مجاني على الوحدة الثالثة — البكالوريا المصرية، الصف الثاني الثانوي. تصحيح فوري وإجابة نموذجية — مذكرات ومراجعات دراسات اجتماعية.",
+   "inLanguage": "ar",
+   "isPartOf": {
+    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#website"
+   },
+   "about": {
+    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#org"
+   },
+   "publisher": {
+    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/#org"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">دار بلبل <span>| حكايات التاريخ</span></div>
+    <div class="en">DAR BOLBOL — TALES OF HISTORY</div>
+    <div class="hook">اعرف شكل الامتحان قبل ما تدخله — امتحان تجريبي مجاني</div>
+    <h1>امتحان الوحدة الثالثة — بكالوريا</h1>
+    <div class="sub">التاريخ الوطني — البكالوريا المصرية، الصف الثاني الثانوي<br>الوحدة الثالثة: مصر وقضايا التحرر الوطني في الوطن العربي وإفريقيا</div>
+  </header>
+
+  <div class="card notice">
+    <b>قبل ما تبدأ، اقرأ ده:</b>
+    <ul>
+      <li>الامتحان <b>50 درجة</b>: 15 سؤال اختيار من متعدد (2 درجة لكل سؤال) + 2 أسئلة مقالية (10 درجات لكل سؤال).</li>
+      <li>الاختيار من متعدد <b>بيتصحح فورًا</b> على الصفحة أول ما تسلّم.</li>
+      <li>المقالي: بعد التسليم بيظهرلك <b>الإجابة النموذجية ونقاط التقييم</b>، وتقيس إجابتك عليها بنفسك، والدرجة بتتحسب لوحدها.</li>
+      <li>ده <b>تصحيح دار بلبل</b> — تدريب ومراجعة. مش تصحيح وزارة، ومفيش هنا أي درجة رسمية.</li>
+      <li>الامتحان مجاني بالكامل، ومن غير تسجيل. مفيش أي بيانات بتتسجل منك.</li>
+    </ul>
+  </div>
+
+  <div class="bar">
+    <span class="chip">جاوبت <b id="answered">0</b> من <b>17</b></span>
+    <span class="chip" id="stateChip">لسه ما سلّمتش</span>
+  </div>
+
+  <h2>أولًا: الاختيار من متعدد <small>15 سؤال — 2 درجة لكل سؤال</small></h2>
+  <div id="mcq"></div>
+
+  <h2>ثانيًا: الأسئلة المقالية <small>2 أسئلة — 10 درجات لكل سؤال</small></h2>
+  <div id="essay"></div>
+
+  <button class="btn-gold" id="submitBtn">سلّم الامتحان</button>
+  <div class="muted" style="text-align:center">لو مش جاوبت كل الأسئلة، عادي — بس هتخسر درجاتها.</div>
+
+  <div class="result" id="result">
+    <div class="score" id="scoreLine"></div>
+    <div id="scoreNote" class="muted"></div>
+    <div class="muted" id="totalNote" style="margin-top:8px"></div>
+  </div>
+
+  <footer>دار بلبل | حكايات التاريخ — تدريب مجاني</footer>
+</div>
+
+<script>
+const MCQS = [{"q": "اعتمد الاحتلال الفرنسي في بداية سيطرته على البلاد العربية على:", "o": ["القوة العسكرية", "التدخل الاقتصادي", "التغلغل الثقافي", "التفرقة الاجتماعية"], "a": 0}, {"q": "قام الاستعمار الفرنسي بإعادة تشكيل النشاط الزراعي بالجزائر من خلال:", "o": ["تلبية الاحتياجات الغذائية للشعب الجزائري", "استبدال زراعة المحاصيل الغذائية بزراعة الكروم", "دعم الصناعات الغذائية بالمجتمع الجزائري", "تصدير المحاصيل الغذائية لصالح الاقتصاد الجزائري"], "a": 1}, {"q": "تمثلت الغاية الأساسية لإيطاليا من إقامة معسكرات الاعتقال وتجميع السكان وتهجير القبائل في ليبيا في:", "o": ["تنظيم الحياة اليومية للسكان وتطوير بنية المجتمع الليبي", "تقوية الروابط الاجتماعية بين مختلف القبائل الليبية", "تفكيك البنية الاجتماعية وإضعاف قدرة الشعب على المقاومة", "نشر الثقافة والتعليم الإيطالي داخل المعسكرات"], "a": 2}, {"q": "بمقارنة أساليب الهيمنة الثقافية لكل من الاحتلالين الإيطالي والفرنسي في الوطن العربي نستنتج أن:", "o": ["كان الاحتلال الإيطالي أكثر نجاحًا في فرض هويته الثقافية على الشعب الليبي", "أسهمت صلابة الهوية العربية ومقاومة الشعوب في عرقلة الهيمنة الثقافية للاستعمار", "اقتصرت أساليب الهيمنة الفرنسية على محاربة التعليم الديني في الزوايا والكتاتيب", "يتوقف نجاح السياسات الثقافية للاستعمار بالكامل على نشر المدارس الأجنبية"], "a": 1}, {"q": "يُفهم من قول عبد الحميد بن باديس: «إن الاستعمار إذا غرس لغته في لسانك نزع روحك من وجدانك» أن:", "o": ["اللغة مجرد وسيلة تواصل لا علاقة لها بالهوية", "اللغة أداة من أدوات الهيمنة الثقافية على الشعوب", "التعليم الأجنبي ينفع الشعوب المستعمرة", "الثقافة لا تؤثر في استقلال الشعوب"], "a": 1}, {"q": "من أساليب الهيمنة الثقافية للاستعمار في الوطن العربي:", "o": ["دعم التعليم الديني في الزوايا والكتاتيب", "محاربة التعليم الديني ونشر المدارس الأجنبية", "ترجمة التراث العربي إلى اللغات الأجنبية", "تشجيع تعليم اللغة العربية في المدارس"], "a": 1}, {"q": "الارتباط الوثيق بين موقع الدولة ومحيطها الإقليمي يعبر عن مفهوم:", "o": ["القوة الناعمة", "الموقع الجيوسياسي", "مبدأ عدم الانحياز", "الوحدة العربية"], "a": 1}, {"q": "يرجع اعتبار مصر «طرفًا لا يمكن تجاوزه في أي مشروع يستهدف المنطقة» إلى:", "o": ["امتلاكها مقومات جغرافية وبشرية وموقعًا استراتيجيًا يعززان دورها في تحقيق الاستقرار الإقليمي", "امتلاكها قوة عسكرية تمكنها من توجيه التوازنات الاستراتيجية في المنطقة", "سيطرتها على حركة التجارة الدولية بين دول الإقليم", "اعتماد دول المنطقة على مواردها الاقتصادية في تحقيق التنمية"], "a": 0}, {"q": "المبدأ الذي أتاح لمصر بناء علاقات واسعة مع دول العالم الثالث على أساس المساواة والاحترام المتبادل هو:", "o": ["الانضمام إلى الأحلاف العسكرية", "مبدأ عدم الانحياز", "التبعية للكتلة الغربية", "الانعزال عن العالم"], "a": 1}, {"q": "قاد المؤتمر الوطني الإفريقي في جنوب إفريقيا الزعيم:", "o": ["نيلسون مانديلا", "جمال عبد الناصر", "بطرس غالي", "كوامي نكروما"], "a": 0}, {"q": "أدت الضغوط المصرية والإفريقية والدولية على نظام الفصل العنصري إلى:", "o": ["استمرار سجن نيلسون مانديلا", "الإفراج عن نيلسون مانديلا وانتهاء نظام الفصل العنصري", "فرض السيطرة الاستعمارية مجددًا", "إلغاء وسائل الإعلام الإفريقية"], "a": 1}, {"q": "من أهم صور الدعم الثقافي للأزهر الشريف تجاه الثورة الجزائرية:", "o": ["إرسال الكتب والمراجع الدينية", "الدفاع عن الثورة في الأمم المتحدة", "استقبال الطلاب الجزائريين وتعليمهم", "إنشاء المكاتب الإعلامية"], "a": 2}, {"q": "استهدف الاستعمار البريطاني من دعم بعض النخب المتعلمة المرتبطة به أساسًا:", "o": ["المساهمة في إعداد القيادات الوطنية لتحقيق الاستقلال الذاتي", "اختراق البنية المجتمعية الداخلية وتوفير ظهر محلي يوجه القرارات", "تطوير التعليم الفني لتلبية احتياجات المصانع المحلية", "القضاء على الأمية في المناطق النائية"], "a": 1}, {"q": "يظهر تأثير بريطانيا في استقطاب بعض النخب المحلية من خلال:", "o": ["اتساع الفجوة الثقافية بين قيادات العمل الوطني المحلية", "تمرير الرؤى الاستعمارية عبر أدوات وواجهات محلية", "تهميش القوى المناهضة وتحييد الحراك الوطني في الشارع", "إعادة تشكيل منظومة المصالح الاجتماعية"], "a": 1}, {"q": "أي مما يأتي يُعد من أدوات الاستعمار الحديث التي تستهدف وعي الشعوب؟", "o": ["الاحتلال العسكري المباشر", "تصدير قيادات وهمية عبر وسائل التواصل", "فرض الضرائب على المواطنين", "بناء السكك الحديدية"], "a": 1}];
+const ESSAYS = [{"q": "دلّل على أن التغلغل الثقافي كان أحد أخطر أدوات الاستعمار في الوطن العربي.", "model": "عمل الاستعمار على محاربة التعليم الديني في الزوايا والكتاتيب، ونشر المدارس الأجنبية وفرض لغته، بهدف نزع الهوية الوطنية وإحلال ثقافته محلها؛ وقد قاومت الشعوب ذلك بحفاظها على هويتها العربية والإسلامية.", "points": [{"t": "محاربة التعليم الديني في الزوايا والكتاتيب", "m": 3}, {"t": "نشر المدارس الأجنبية وفرض اللغة", "m": 4}, {"t": "أثر ذلك على الهوية ومقاومة الشعوب له", "m": 3}]}, {"q": "اشرح دور مصر في دعم حركات التحرر الوطني في إفريقيا.", "model": "دعمت مصر حركات التحرر بالدعم الثقافي مثل استقبال الطلاب الجزائريين وتعليمهم بالأزهر، والدعم الإعلامي عبر الإذاعات التي نشرت أفكار التحرر، والدعم السياسي بالضغط على نظام الفصل العنصري حتى الإفراج عن نيلسون مانديلا وانتهائه.", "points": [{"t": "الدعم الثقافي (الأزهر والطلاب)", "m": 3}, {"t": "الدعم الإعلامي", "m": 3}, {"t": "الدعم السياسي وموقفها من الفصل العنصري", "m": 4}]}];
+const MCQ_MARK = 2, ESSAY_MARK = 10;
+const letters = ["أ","ب","ج","د"];
+const arNum = n => String(n).replace(/[0-9]/g, d => "0123456789"[d]);
+const fmt = n => arNum(String(n)).replace(".", "٫");
+
+const mcqEl = document.getElementById("mcq");
+const essayEl = document.getElementById("essay");
+
+MCQS.forEach((item, i) => {
+  const d = document.createElement("div");
+  d.className = "q";
+  d.innerHTML = `<div class="qtop"><span class="num">${i+1}</span><span class="txt">${item.q}</span></div>
+    <div class="opts" data-q="${i}">` +
+    item.o.map((op, j) => `<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${letters[j]}) ${op}</span></label>`).join("") +
+    `</div>`;
+  mcqEl.appendChild(d);
+});
+
+ESSAYS.forEach((t, i) => {
+  const d = document.createElement("div");
+  d.className = "q";
+  d.innerHTML = `<div class="qtop"><span class="num">${i+1}</span><span class="txt">${t.q}</span></div>
+    <div class="field" style="margin-top:10px"><textarea id="essay${i}" placeholder="اكتب إجابتك هنا…"></textarea></div>
+    <div class="model" id="model${i}">
+      <h4>الإجابة النموذجية</h4>
+      <div class="ans">${t.model}</div>
+      <div class="src">المصدر: كتاب الأداءات والتقييمات — إجابة دار بلبل</div>
+      <h4 style="margin-top:12px">نقاط التقييم — علّم على اللي إجابتك فيه</h4>
+      <div class="pts" data-essay="${i}">` +
+      t.points.map((p, k) => `<label class="pt"><input type="checkbox" data-m="${p.m}" data-e="${i}"><b>${arNum(p.m)}</b><span>${p.t}</span></label>`).join("") +
+      `</div>
+    </div>`;
+  essayEl.appendChild(d);
+});
+
+function countAnswered(){
+  let n = 0;
+  MCQS.forEach((_, i) => { if (document.querySelector(`input[name="q${i}"]:checked`)) n++; });
+  ESSAYS.forEach((_, i) => { if (document.getElementById("essay"+i).value.trim().length > 3) n++; });
+  document.getElementById("answered").textContent = n;
+}
+document.addEventListener("input", countAnswered);
+document.addEventListener("change", countAnswered);
+
+let submitted = false, mcqScore = 0, mcqRight = 0;
+
+function essayScore(){
+  let s = 0;
+  document.querySelectorAll('input[type=checkbox][data-m]').forEach(cb => { if (cb.checked) s += +cb.dataset.m; });
+  return s;
+}
+
+function refreshTotal(){
+  if (!submitted) return;
+  const es = essayScore();
+  const total = mcqScore + es;
+  document.getElementById("scoreLine").innerHTML = `${fmt(total)} <small>من ${fmt(MCQS.length*MCQ_MARK + ESSAYS.length*ESSAY_MARK)} درجة</small>`;
+  document.getElementById("scoreNote").textContent =
+    `الاختيار من متعدد: ${fmt(mcqScore)} من ${fmt(MCQS.length*MCQ_MARK)} (${fmt(mcqRight)} صح من ${fmt(MCQS.length)}) · المقالي: ${fmt(es)} من ${fmt(ESSAYS.length*ESSAY_MARK)}`;
+  document.getElementById("totalNote").textContent =
+    "درجة المقالي بتحسبها إنت على نقاط التقييم، فخليك صريح مع نفسك — الرقم ده للتدريب مش درجة رسمية.";
+}
+
+document.getElementById("submitBtn").addEventListener("click", () => {
+  if (submitted) return;
+  MCQS.forEach((item, i) => {
+    const picked = document.querySelector(`input[name="q${i}"]:checked`);
+    const opts = document.querySelectorAll(`.opts[data-q="${i}"] label.opt`);
+    opts.forEach((lab, j) => {
+      lab.querySelector("input").disabled = true;
+      if (j === item.a) lab.classList.add("correct");
+      if (picked && +picked.value === j && j !== item.a) lab.classList.add("wrong");
+    });
+    if (picked && +picked.value === item.a) { mcqScore += MCQ_MARK; mcqRight++; }
+  });
+  submitted = true;
+  document.getElementById("submitBtn").disabled = true;
+  document.getElementById("submitBtn").textContent = "تم التسليم";
+  document.getElementById("stateChip").textContent = "تم التسليم ✓";
+  document.querySelectorAll(".model").forEach(m => m.classList.add("show"));
+  document.getElementById("result").classList.add("show");
+  refreshTotal();
+  document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+});
+
+document.addEventListener("change", e => {
+  if (e.target && e.target.matches && e.target.matches('input[type=checkbox][data-m]')) refreshTotal();
+});
+
+countAnswered();
+</script>
+</body>
+</html>
