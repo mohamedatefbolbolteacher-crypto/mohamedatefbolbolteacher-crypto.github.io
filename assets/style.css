@@ -988,3 +988,12 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 
 /* صفحة عروض البوربوينت — أربع كروت في صف على الديسكتوب */
 @media (min-width:861px){.pathgrid-4{grid-template-columns:repeat(4,1fr)}}
+
+/* v10 fixes: ncard base + qa table */
+.ncard{background:#fff;border:1px solid #e6dfd0;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(15,37,69,.04);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.qa-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0 6px;background:#fff;border:1px solid #e6dfd0;border-radius:12px;overflow:hidden}
+.qa-tbl th{background:#FAF7F0;color:var(--navy);font-weight:800;font-size:12px;padding:9px 8px;text-align:right;border-bottom:1px solid #e6dfd0;white-space:nowrap}
+.qa-tbl td{padding:9px 8px;border-bottom:1px solid #f0ece2;color:#33405a}
+.qa-tbl td b{color:var(--navy)}
+.qa-tbl tr:last-child td{border-bottom:0}
+@media(max-width:640px){.qa-tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.qa-tbl th,.qa-tbl td{white-space:nowrap;padding:8px 7px;font-size:12.5px}}
