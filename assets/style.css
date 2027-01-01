@@ -985,3 +985,6 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   .hero3-strip{font-size:12px;padding:8px 11px;gap:7px;margin-top:14px}
   .hero3-strip .s{display:none}
 }
+
+/* صفحة عروض البوربوينت — أربع كروت في صف على الديسكتوب */
+@media (min-width:861px){.pathgrid-4{grid-template-columns:repeat(4,1fr)}}
