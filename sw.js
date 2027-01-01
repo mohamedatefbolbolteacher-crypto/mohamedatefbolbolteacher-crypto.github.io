@@ -13,7 +13,7 @@ const SHELL = [
   '/icon-512.png',
   '/apple-touch-icon.png',
   '/404.html',
-  '/assets/style.v2.css'
+  '/assets/style.v3.css'
 ];
 
 self.addEventListener('install', (e) => {
