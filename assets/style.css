@@ -1026,3 +1026,8 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 .about-social .soc-row{color:var(--navy);font-size:13px;background:#fff;border:1px solid #e6dfd0;border-radius:999px;padding:6px 12px}
 .about-social .soc-row svg{color:var(--gold-d,#9c7a2e)}
 .about-social .soc-row:hover{color:#0A1B33;border-color:var(--gold);background:#FBF4E2}
+
+/* v14: شرايط المعاينة — سطر واحد بسحب أفقي على الموبايل، وشبكة على الديسكتوب */
+.pv-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.pv-strip>img,.pv-strip>a{flex:0 0 auto}
+@media(min-width:900px){.pv-strip{flex-wrap:wrap;overflow:visible;row-gap:14px}}
