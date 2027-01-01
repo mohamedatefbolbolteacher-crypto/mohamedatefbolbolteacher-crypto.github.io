@@ -16,21 +16,30 @@
 <script data-goatcounter="https://bolbol-history.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function(){
-  function send(name, label){
+  var GC = "https://bolbol-history.goatcounter.com/count";
+  function beacon(name){
     try{
-      if (window.goatcounter && window.goatcounter.count){
-        window.goatcounter.count({path:name, title:name, event:true});
-      }
-      if (window.gtag){ window.gtag('event', name.replace(/-/g,'_'), {event_category:'cta', event_label: label || location.pathname}); }
+      var url = GC + "?p=" + encodeURIComponent(name) +
+                "&t=" + encodeURIComponent(name) +
+                "&e=true&s=" + (screen && screen.width ? screen.width : 0) +
+                "&r=" + encodeURIComponent(document.referrer || "");
+      if (navigator.sendBeacon) { navigator.sendBeacon(url); return; }
+      var im = new Image(); im.src = url;
     }catch(e){}
   }
-  document.addEventListener('click', function(e){
+  function send(name){
+    try{ beacon(name); }catch(e){}
+    try{
+      if (window.gtag){ window.gtag("event", name.replace(/-/g,"_"), {event_category:"cta", event_label: location.pathname}); }
+    }catch(e){}
+  }
+  document.addEventListener("click", function(e){
     var t = e.target;
     if (!t || !t.closest) return;
-    var ev = t.closest('[data-ev]');
-    if (ev){ send(ev.getAttribute('data-ev'), ev.getAttribute('href') || ''); return; }
+    var ev = t.closest("[data-ev]");
+    if (ev){ send(ev.getAttribute("data-ev")); return; }
     var a = t.closest('a[href*="wa.me"],a[href*="whatsapp.com/channel"]');
-    if (a) send('whatsapp-click', a.getAttribute('href') || '');
+    if (a) send("whatsapp-click");
   }, true);
 })();
 </script>
