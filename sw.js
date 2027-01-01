@@ -3,7 +3,7 @@
    - أي لينك خارجي بيعدي للشبكة على طول ومش بيتعامل هنا
    - كل نسخة جديدة ليها اسم كاش جديد، والقديم بيتشال، والتحديث بيوصل من غير تعليق
 */
-const VERSION = 'db-v8';
+const VERSION = 'db-v9';
 const CACHE = 'dar-bolbol-' + VERSION;
 const SHELL = [
   '/',
@@ -13,7 +13,7 @@ const SHELL = [
   '/icon-512.png',
   '/apple-touch-icon.png',
   '/404.html',
-  '/assets/style.v3.css'
+  '/assets/style.v4.css'
 ];
 
 self.addEventListener('install', (e) => {
