@@ -845,3 +845,4 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 @media(max-width:640px){.bs-pricebar{grid-template-columns:repeat(2,1fr)}.bs-grid{grid-template-columns:1fr}}
 .bs-uh{text-align:start}
 .bs-soontxt{font-size:11.5px;color:#9aa0a6}
+.sec .wrap .bs-uh,.bs-unit .bs-uh{text-align:start!important}
