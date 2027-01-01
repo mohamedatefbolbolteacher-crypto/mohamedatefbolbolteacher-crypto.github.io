@@ -791,3 +791,12 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 
 /* تنبيه مواعيد المديريات في الأخبار */
 .news-note{margin:10px 0 0;padding:8px 12px;border-radius:9px;background:#FFF6E0;border:1px solid #E7CF95;color:#5c4a12;font-size:13.5px;font-weight:700;line-height:1.6}
+
+/* ===== hero package line + hero whatsapp ===== */
+.hero-pkg{margin:10px 0 0;font-size:14px;line-height:1.9;color:#E8EEF6;background:rgba(201,164,76,.14);border:1px solid rgba(201,164,76,.45);border-radius:12px;padding:10px 14px}
+.hero-cta .btn-wa{background:#1FA855;color:#fff;border-color:#1FA855}
+/* ===== about page: avatar beside the real photo ===== */
+.about-media{display:flex;flex-direction:column;gap:14px;align-items:center}
+.about-avatar{margin:0;width:220px;max-width:70%;text-align:center}
+.about-avatar img{width:100%;height:auto;display:block;border-radius:18px;border:2px solid #C9A44C}
+.about-avatar figcaption{font-size:12px;color:#5b6b7c;margin-top:6px}

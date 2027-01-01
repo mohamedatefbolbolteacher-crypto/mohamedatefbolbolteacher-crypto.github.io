@@ -16,17 +16,21 @@
 <script data-goatcounter="https://bolbol-history.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function(){
-  function track(){
+  function send(name, label){
     try{
       if (window.goatcounter && window.goatcounter.count){
-        window.goatcounter.count({path:'whatsapp-click', title:'WhatsApp click', event:true});
+        window.goatcounter.count({path:name, title:name, event:true});
       }
-      if (window.gtag){ window.gtag('event','whatsapp_click',{event_category:'contact',event_label:location.pathname}); }
+      if (window.gtag){ window.gtag('event', name.replace(/-/g,'_'), {event_category:'cta', event_label: label || location.pathname}); }
     }catch(e){}
   }
   document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"],a[href*="whatsapp.com/channel"]') : null;
-    if (a) track();
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var ev = t.closest('[data-ev]');
+    if (ev){ send(ev.getAttribute('data-ev'), ev.getAttribute('href') || ''); return; }
+    var a = t.closest('a[href*="wa.me"],a[href*="whatsapp.com/channel"]');
+    if (a) send('whatsapp-click', a.getAttribute('href') || '');
   }, true);
 })();
 </script>
@@ -170,7 +174,10 @@
   <p class="lead-sm">مدرس دراسات اجتماعية وتاريخ — ابتدائي وإعدادي وثانوي.</p>
 </div></section>
 <section class="sec"><div class="wrap about">
+  <div class="about-media">
   <div class="about-img" style="background-image:url('/assets/img/aswan.jpg')"></div>
+  <figure class="about-avatar"><img src="/assets/img/avatar-official.png" alt="دار بلبل | حكايات التاريخ — الافتار الرسمي" width="384" height="384" loading="lazy"><figcaption>الافتار الرسمي — دار بلبل | حكايات التاريخ</figcaption></figure>
+  </div>
   <div>
     <h2>بيشتغل إزاي؟</h2>
     <p>أكتر من ست سنين تدريس في مدارس دولية وخاصة، مع ابتدائي وإعدادي وثانوي. المحتوى مبني على كتب الوزارة نفسها: كل درس بيتبني من صفحات الكتاب، وبعدها الشرح، والعرض، والفيديو، والتقييم، والمراجعة.</p>
