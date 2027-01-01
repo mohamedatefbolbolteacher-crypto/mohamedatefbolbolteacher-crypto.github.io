@@ -820,3 +820,28 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   .asst-btn{bottom:64px !important; left:10px !important; padding:9px 13px !important; font-size:12.5px !important}
   .fab{inset-block-end:64px !important; inset-inline-start:10px !important; width:46px !important; height:46px !important}
 }
+
+/* ===== سلسلة البكالوريا — bac-series ===== */
+.bs-pricebar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 10px}
+.bs-pricebar>div{background:#fff;border:1px solid #e6dfd0;border-radius:14px;padding:12px 8px;text-align:center}
+.bs-pricebar b{display:block;font-size:22px;color:var(--navy,#0f2545);line-height:1.2}
+.bs-pricebar span{display:block;font-size:11.5px;color:#6b7280;margin-top:2px}
+.bs-unit{margin:26px 0}
+.bs-uh{font-size:17px;color:var(--navy,#0f2545);margin:0 0 12px;padding-inline-start:10px;border-inline-start:4px solid var(--gold,#c9a227)}
+.bs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.bscard{background:#fff;border:1px solid #e6dfd0;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bs-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bs-n{font-size:11.5px;color:#8a6d1f;font-weight:700}
+.bs-h{font-size:14.5px;line-height:1.5;margin:0;color:var(--navy,#0f2545)}
+.bs-p{font-size:12.5px;line-height:1.7;color:#5b6472;margin:0;flex:1}
+.bs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.bs-price{font-size:19px;font-weight:800;color:var(--navy,#0f2545)}
+.bs-price small{font-size:11px;font-weight:400;color:#6b7280}
+.chip-soon{background:#f3f0e6;color:#8a6d1f;border:1px solid #e2d8bb;border-radius:999px;padding:4px 10px;font-size:11.5px;white-space:nowrap}
+.chip-on{background:#e9f6ee;color:#1f7a43;border:1px solid #bfe3cd;border-radius:999px;padding:4px 10px;font-size:11.5px;white-space:nowrap}
+.bs-cta{margin:34px 0 10px;background:var(--navy,#0f2545);color:#fff;border-radius:18px;padding:22px 18px;text-align:center}
+.bs-cta h3{margin:0 0 8px;font-size:17px;color:#fff}
+.bs-cta p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#e7e3d6}
+@media(max-width:640px){.bs-pricebar{grid-template-columns:repeat(2,1fr)}.bs-grid{grid-template-columns:1fr}}
+.bs-uh{text-align:start}
+.bs-soontxt{font-size:11.5px;color:#9aa0a6}
