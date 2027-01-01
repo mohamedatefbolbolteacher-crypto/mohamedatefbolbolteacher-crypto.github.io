@@ -3,7 +3,7 @@
    - أي لينك خارجي بيعدي للشبكة على طول ومش بيتعامل هنا
    - كل نسخة جديدة ليها اسم كاش جديد، والقديم بيتشال، والتحديث بيوصل من غير تعليق
 */
-const VERSION = 'db-v7';
+const VERSION = 'db-v8';
 const CACHE = 'dar-bolbol-' + VERSION;
 const SHELL = [
   '/',
@@ -12,7 +12,8 @@ const SHELL = [
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png',
-  '/404.html'
+  '/404.html',
+  '/assets/style.v2.css'
 ];
 
 self.addEventListener('install', (e) => {
@@ -74,18 +75,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // ملفات الموقع نفسها: الكاش الأول وبعدين الشبكة
+  // ملفات الموقع: نرجّع الكاش فورًا وبنحدّثه في الخلفية (stale-while-revalidate)
   event.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(req);
-    if (hit) return hit;
-    try {
-      const res = await fetch(req);
+    const net = fetch(req).then((res) => {
       if (res && res.status === 200 && res.type === 'basic') c.put(req, res.clone());
       return res;
-    } catch (err) {
-      return hit || Response.error();
-    }
+    }).catch(() => null);
+    if (hit) return hit;
+    const res = await net;
+    return res || Response.error();
   })());
 });
 
