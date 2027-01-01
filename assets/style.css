@@ -1021,3 +1021,8 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
 .vl-h{font-size:15px;font-weight:800;color:var(--navy);margin:12px 0 8px}
 .vshorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0 4px}
 .vshort b{display:block;font-size:12px;color:var(--muted);margin-top:5px;font-weight:700}
+
+/* v13: social rows on light backgrounds */
+.about-social .soc-row{color:var(--navy);font-size:13px;background:#fff;border:1px solid #e6dfd0;border-radius:999px;padding:6px 12px}
+.about-social .soc-row svg{color:var(--gold-d,#9c7a2e)}
+.about-social .soc-row:hover{color:#0A1B33;border-color:var(--gold);background:#FBF4E2}

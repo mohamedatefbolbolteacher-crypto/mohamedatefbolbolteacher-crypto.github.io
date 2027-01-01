@@ -3,7 +3,7 @@
    - أي لينك خارجي بيعدي للشبكة على طول ومش بيتعامل هنا
    - كل نسخة جديدة ليها اسم كاش جديد، والقديم بيتشال، والتحديث بيوصل من غير تعليق
 */
-const VERSION = 'db-v18';
+const VERSION = 'db-v19';
 const CACHE = 'dar-bolbol-' + VERSION;
 const SHELL = [
   '/',
@@ -13,7 +13,7 @@ const SHELL = [
   '/icon-512.png',
   '/apple-touch-icon.png',
   '/404.html',
-  '/assets/style.v12.css',
+  '/assets/style.v13.css',
   '/assets/webp/hero-teacher-880-72-e8bf0fa280.webp',
   '/assets/webp/logo-dar-bolbol-1100-72-ed6a6fe13c.webp'
 ];
