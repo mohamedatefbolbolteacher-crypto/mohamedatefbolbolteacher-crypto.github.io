@@ -817,7 +817,8 @@ a.btn.btn-wa:hover{background:#D6FFE4 !important; border-color:#1aa851 !importan
   .site-head .nav a{padding-block:2px; flex:0 0 auto}
   body{padding-bottom:184px !important}
   .pwa-bar{bottom:8px !important; left:8px !important; right:8px !important}
-  .asst-btn{bottom:64px !important; left:10px !important; padding:9px 13px !important; font-size:12.5px !important}
+  .asst-btn{bottom:10px; left:10px; padding:8px 12px; font-size:12px}
+  body:has(.pwa-bar:not([hidden])) .asst-btn{bottom:64px}
   .fab{inset-block-end:64px !important; inset-inline-start:10px !important; width:46px !important; height:46px !important}
 }
 
