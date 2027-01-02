@@ -377,12 +377,22 @@ p{margin:0}
   syncPackages();
 })();
 (function(){
-  // أول شاشة على الموبايل: الزر العائم يختفي لحد ما الزائر يعمل سكرول ~140 بكسل
+  // الزر العائم: مخفي في أول 200 بكسل، ويختفي وهو نازل بالسكرول، ويظهر لما الزائر يوقف أو يطلع
   var b=document.querySelector(".asst-btn"); if(!b) return;
-  var u=function(){ b.dataset.hid = (window.scrollY < 140) ? "1" : "0"; };
-  addEventListener("scroll", u, {passive:true});
-  addEventListener("resize", u);
-  u();
+  var lastY=window.scrollY||0, idle=null, hid=false;
+  function set(h){ if(h===hid) return; hid=h; b.dataset.hid = h ? "1" : "0"; }
+  function onScroll(){
+    var y=window.scrollY||0;
+    if(y < 200){ set(true); lastY=y; clearTimeout(idle); return; }
+    if(y > lastY + 3) set(true);
+    else if(y < lastY - 3) set(false);
+    lastY=y;
+    clearTimeout(idle);
+    idle=setTimeout(function(){ if((window.scrollY||0) >= 200) set(false); }, 220);
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+  addEventListener("resize", onScroll);
+  onScroll();
 })();
 (function(){
   var D={"grades": [{"id": "g4", "name": "رابعة ابتدائي", "route": "#/g/g4", "videos": "term1"}, {"id": "g5", "name": "خامسة ابتدائي", "route": "#/g/g5", "videos": "term1"}, {"id": "g6", "name": "سادسة ابتدائي", "route": "#/g/g6", "videos": "term1"}, {"id": "g7", "name": "أولى إعدادي", "route": "#/g/g7", "videos": "term1"}, {"id": "g8", "name": "تانية إعدادي", "route": "#/g/g8", "videos": null}, {"id": "g9", "name": "تالتة إعدادي", "route": "#/g/g9", "videos": "term1"}, {"id": "g10", "name": "أولى ثانوي", "route": "#/g/g10", "videos": null}, {"id": "g11", "name": "تانية ثانوي", "route": "#/g/g11", "videos": null}, {"id": "g12", "name": "تالتة ثانوي", "route": "#/g/g12", "videos": null}, {"id": "bac", "name": "البكالوريا", "route": "#/g/bac", "videos": "term1"}, {"id": "n4", "name": "رابعة ابتدائي — نيل", "route": "#/nile", "videos": null}, {"id": "n5", "name": "خامسة ابتدائي — نيل", "route": "#/nile", "videos": null}, {"id": "n6", "name": "سادسة ابتدائي — نيل", "route": "#/nile", "videos": null}, {"id": "n7", "name": "أولى إعدادي — نيل", "route": "#/nile", "videos": null}, {"id": "n8", "name": "تانية إعدادي — نيل", "route": "#/nile", "videos": "nile"}, {"id": "n9", "name": "تالتة إعدادي — نيل", "route": "#/nile", "videos": "nile"}], "wa": "https://wa.me/201212166281?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A7%D8%B7%D9%81%20%D8%A8%D9%84%D8%A8%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%E2%80%94%20%D9%88%D8%A5%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%20%D9%84%D8%B5%D9%81%D9%8A."};
