@@ -17,7 +17,7 @@
     entries.forEach(function (e) {
       if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
     });
-  }, { rootMargin: '300px 0px' });
+  }, { rootMargin: '300px 700px' });
 
   function scan(root) {
     Array.prototype.forEach.call(all(root), function (img) { io.observe(img); });
