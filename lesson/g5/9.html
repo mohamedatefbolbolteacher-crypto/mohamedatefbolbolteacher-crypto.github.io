@@ -14,6 +14,16 @@
 <script>
 (function(){
   var GC = "https://bolbol-history.goatcounter.com/count";
+  function pageKey(){
+    var p = location.pathname, hh = location.hash || "";
+    if (hh.indexOf("#/") === 0) { p = "/" + hh.slice(2); }
+    p = p.replace(/\.html$/, "").replace(/\/+$/, "");
+    var seg = p.split("/").filter(Boolean);
+    if (!seg.length) return "home";
+    if (seg[seg.length-1] === "index") return "home";
+    if (/^\d+$/.test(seg[seg.length-1]) && seg.length > 1) return seg.slice(-2).join("-");
+    return seg[seg.length-1];
+  }
   function beacon(name){
     try{
       var url = GC + "?p=" + encodeURIComponent(name) +
@@ -33,10 +43,13 @@
   document.addEventListener("click", function(e){
     var t = e.target;
     if (!t || !t.closest) return;
+    var pg = pageKey();
     var ev = t.closest("[data-ev]");
     if (ev){ send(ev.getAttribute("data-ev")); return; }
+    var f = t.closest('a[href*="viewform"],a[href*="forms.gle"]');
+    if (f){ send("form-open-" + pg); return; }
     var a = t.closest('a[href*="wa.me"],a[href*="whatsapp.com/channel"]');
-    if (a) send("whatsapp-click");
+    if (a) send("whatsapp-click-" + pg);
   }, true);
 })();
 </script>

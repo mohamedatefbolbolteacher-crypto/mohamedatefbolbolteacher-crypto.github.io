@@ -16,6 +16,16 @@
 <script>
 (function(){
   var GC = "https://bolbol-history.goatcounter.com/count";
+  function pageKey(){
+    var p = location.pathname, hh = location.hash || "";
+    if (hh.indexOf("#/") === 0) { p = "/" + hh.slice(2); }
+    p = p.replace(/\.html$/, "").replace(/\/+$/, "");
+    var seg = p.split("/").filter(Boolean);
+    if (!seg.length) return "home";
+    if (seg[seg.length-1] === "index") return "home";
+    if (/^\d+$/.test(seg[seg.length-1]) && seg.length > 1) return seg.slice(-2).join("-");
+    return seg[seg.length-1];
+  }
   function beacon(name){
     try{
       var url = GC + "?p=" + encodeURIComponent(name) +
@@ -35,14 +45,17 @@
   document.addEventListener("click", function(e){
     var t = e.target;
     if (!t || !t.closest) return;
+    var pg = pageKey();
     var ev = t.closest("[data-ev]");
     if (ev){ send(ev.getAttribute("data-ev")); return; }
+    var f = t.closest('a[href*="viewform"],a[href*="forms.gle"]');
+    if (f){ send("form-open-" + pg); return; }
     var a = t.closest('a[href*="wa.me"],a[href*="whatsapp.com/channel"]');
-    if (a) send("whatsapp-click");
+    if (a) send("whatsapp-click-" + pg);
   }, true);
 })();
 </script>
-<title>دار بلبل | حكايات التاريخ — تانية ثانوي — الترم الثاني | مذكرات ومراجعات دراسات اجتماعية</title>
+<title>دار بلبل | حكايات التاريخ — تانية ثانوي | مذكرات ومراجعات دراسات اجتماعية</title>
 <meta name="description" content="دار بلبل | حكايات التاريخ — دروس تانية ثانوي الترم التاني: بوكليتات شرح ومراجعة ونماذج امتحانات بمفاتيحها — والوحدة الأولى مفتوحة للمعاينة مجانًا — مذكرات ومراجعات دراسات اجتماعية.">
 <link rel="canonical" href="https://mohamedatefbolbolteacher-crypto.github.io/grade/g11.html">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -50,13 +63,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="دار بلبل | حكايات التاريخ">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="دار بلبل | حكايات التاريخ — تانية ثانوي — الترم الثاني | مذكرات ومراجعات دراسات اجتماعية">
+<meta property="og:title" content="دار بلبل | حكايات التاريخ — تانية ثانوي | مذكرات ومراجعات دراسات اجتماعية">
 <meta property="og:description" content="دار بلبل | حكايات التاريخ — دروس تانية ثانوي الترم التاني: بوكليتات شرح ومراجعة ونماذج امتحانات بمفاتيحها — والوحدة الأولى مفتوحة للمعاينة مجانًا — مذكرات ومراجعات دراسات اجتماعية.">
 <meta property="og:url" content="https://mohamedatefbolbolteacher-crypto.github.io/grade/g11.html">
 <meta property="og:image" content="https://mohamedatefbolbolteacher-crypto.github.io/og-image.jpg">
 <meta property="og:image:alt" content="دار بلبل | حكايات التاريخ — أ. محمد عاطف بلبل">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="دار بلبل | حكايات التاريخ — تانية ثانوي — الترم الثاني | مذكرات ومراجعات دراسات اجتماعية">
+<meta name="twitter:title" content="دار بلبل | حكايات التاريخ — تانية ثانوي | مذكرات ومراجعات دراسات اجتماعية">
 <meta name="twitter:description" content="دار بلبل | حكايات التاريخ — دروس تانية ثانوي الترم التاني: بوكليتات شرح ومراجعة ونماذج امتحانات بمفاتيحها — والوحدة الأولى مفتوحة للمعاينة مجانًا — مذكرات ومراجعات دراسات اجتماعية.">
 <meta name="twitter:image" content="https://mohamedatefbolbolteacher-crypto.github.io/og-image.jpg">
 <script type="application/ld+json">
@@ -135,7 +148,7 @@
    "@type": "WebPage",
    "@id": "https://mohamedatefbolbolteacher-crypto.github.io/grade/g11.html#page",
    "url": "https://mohamedatefbolbolteacher-crypto.github.io/grade/g11.html",
-   "name": "دار بلبل | حكايات التاريخ — تانية ثانوي — الترم الثاني | مذكرات ومراجعات دراسات اجتماعية",
+   "name": "دار بلبل | حكايات التاريخ — تانية ثانوي | مذكرات ومراجعات دراسات اجتماعية",
    "description": "دار بلبل | حكايات التاريخ — دروس تانية ثانوي الترم التاني: بوكليتات شرح ومراجعة ونماذج امتحانات بمفاتيحها — والوحدة الأولى مفتوحة للمعاينة مجانًا — مذكرات ومراجعات دراسات اجتماعية.",
    "inLanguage": "ar",
    "isPartOf": {
@@ -177,20 +190,20 @@
 <section class="page-head">
   <div class="wrap">
     <div class="crumb"><a href="/index.html">الرئيسية</a> / <span>ثانوي</span></div>
-    <h1>تانية ثانوي — الترم الثاني</h1>
+    <h1>تانية ثانوي</h1>
     <p class="fine" style="margin:6px 0 10px"><a href="/term1/g11.html">شوف تانية ثانوي — الترم الأول</a> · <a href="/term2-preorder.html">الترم التاني — حجز مسبق</a></p>
-    <p class="lead-sm">الترم الثاني — تاريخ وجغرافيا. بوكليت التاريخ وبوكليت الجغرافيا متاحين دلوقتي — البوكليتات بس. باقة 1: 350 جنيه · باقة 2: 950 جنيه.</p>
+    <p class="lead-sm"><b>الترم الأول جاهز وبيتباع دلوقتي · الترم التاني حجز مسبق</b></p>
     <p class="pkg-note">باقة 1 وباقة 2 دلوقتي بيجيبوا البوكليتات (تاريخ + جغرافيا).</p>
     <div class="bac-note"><b>امتحان مجاني على النت.</b> 15 سؤال اختيار و3 مقالي، بيتصحح فورًا وبعد التسليم بتظهر الإجابة النموذجية.<div style="margin-top:12px"><a class="btn btn-gold" href="/free-exam-sec2-t1.html" data-ev="free-exam-g11">امتحان تانية ثانوي مجاني — جرّبه دلوقتي</a></div></div>
   </div>
 </section>
-<section class="sec" id="ordernow"><div class="wrap"><div class="bac-note"><b style="font-size:19px">اطلب دلوقتي</b><p style="margin:10px 0 8px;font-weight:700;color:#0E2A47;font-size:15px">باقة 1 — المذكرة: 350 جنيه · باقة 2 — الصف كامل: 950 جنيه (الترم الأول)</p><p style="margin:0 0 6px"><b>الدفع:</b> أورنج كاش أو إنستاباي — <b dir="ltr" style="unicode-bidi:embed;display:inline-block">01212166281</b></p><p style="margin:0 0 12px">ابعت صورة التحويل على واتساب ومعاها اسم الصف، والملف بيوصلك على طول.</p><a class="btn btn-gold btn-wa" data-ev="order-now-g11" href="https://wa.me/201212166281?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A7%D8%B7%D9%81%20%D8%A8%D9%84%D8%A8%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%84%D9%80%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%201%20%28%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A9%29%20350%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D8%A3%D9%88%20%D8%A8%D8%A7%D9%82%D8%A9%202%20%28%D8%A7%D9%84%D8%B5%D9%81%20%D9%83%D8%A7%D9%85%D9%84%29%20950%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%D8%A7%D9%84%D8%A3%D9%88%D9%84."><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:5px"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.07 8.24z"/></svg>اطلب على واتساب — 01212166281</a></div></div></section><section class="sec" id="freepreview">
+<section class="sec" id="ordernow"><div class="wrap"><div class="bac-note"><b style="font-size:19px">اطلب دلوقتي</b><p style="margin:10px 0 8px;font-weight:700;color:#0E2A47;font-size:15px">باقة 1 — المذكرة: 350 جنيه — الترم الأول · باقة 2 — الصف كامل: 950 جنيه — الترم الأول</p><p style="margin:0 0 6px"><b>الدفع:</b> أورنج كاش أو إنستاباي — <b dir="ltr" style="unicode-bidi:embed;display:inline-block">01212166281</b></p><p style="margin:0 0 12px">ابعت صورة التحويل على واتساب ومعاها اسم الصف، والملف بيوصلك على طول.</p><a class="btn btn-gold btn-wa" data-ev="order-now-g11" href="https://wa.me/201212166281?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A7%D8%B7%D9%81%20%D8%A8%D9%84%D8%A8%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%84%D9%80%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%201%20%28%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A9%29%20350%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D8%A3%D9%88%20%D8%A8%D8%A7%D9%82%D8%A9%202%20%28%D8%A7%D9%84%D8%B5%D9%81%20%D9%83%D8%A7%D9%85%D9%84%29%20950%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%D8%A7%D9%84%D8%A3%D9%88%D9%84."><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:5px"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.07 8.24z"/></svg>اطلب على واتساب — 01212166281</a></div></div></section><section class="sec" id="freepreview">
   <div class="wrap">
     <div class="sec-head"><h2>معاينة مجانية</h2>
       <p>عيّنات حقيقية من شغل الصف ده: صفحات من البوكليت — مفتوحة تشوفها قبل ما تطلب. باقي الملفات بتتنزّل على دفعات.</p>
     </div>
     <div class="pv-row"><h3 class="pv-h">بوكليت الشرح</h3><div class="pv-strip"><a class="pv-a" href="/files/preview/g11t-1.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="/files/preview/sm/g11t-1.webp" alt="عيّنة من الملف" loading="eager" fetchpriority="high" width="500" height="707" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11t-2.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="/files/preview/sm/g11t-2.webp" alt="عيّنة من الملف" loading="eager" fetchpriority="high" width="500" height="707" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11t-3.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11t-3.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="707" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11t-4.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11t-4.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="707" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11t-5.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11t-5.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="707" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11t-6.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11t-6.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="707" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a></div></div><div class="pv-row"><h3 class="pv-h">عيّنات من ملفات الصف (14 صفحة)</h3><div class="pv-strip"><a class="pv-a" href="/files/preview/g11-sample-1.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-1.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-2.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-2.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-3.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-3.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-4.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-4.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-5.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-5.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-6.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-6.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-7.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-7.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-8.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-8.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-9.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-9.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-10.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-10.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="647" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-11.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-11.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="281" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-12.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-12.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="281" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-13.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-13.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="281" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a><a class="pv-a" href="/files/preview/g11-sample-14.webp" target="_blank" rel="noopener" title="دوس تشوف الصفحة بحجمها"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/files/preview/sm/g11-sample-14.webp" alt="عيّنة من الملف" loading="lazy" width="500" height="281" style="width:250px;height:auto;border:1px solid #E3D9C4;border-radius:10px;background:#fff;flex:0 0 auto"></a></div></div>
-    <p style="margin:0 0 10px;font-weight:700;color:#0E2A47;font-size:15px">باقة 1 — المذكرة: 350 جنيه · باقة 2 — الصف كامل: 950 جنيه (الترم الأول)</p>
+    <p style="margin:0 0 10px;font-weight:700;color:#0E2A47;font-size:15px">باقة 1 — المذكرة: 350 جنيه — الترم الأول · باقة 2 — الصف كامل: 950 جنيه — الترم الأول</p>
         <div class="order-stack"><a  class="btn btn-gold btn-wa"  href="https://wa.me/201212166281?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A7%D8%B7%D9%81%20%D8%A8%D9%84%D8%A8%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%84%D9%80%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20%E2%80%94%20%D8%A8%D8%A7%D9%82%D8%A9%201%20%28%D8%A7%D9%84%D9%85%D8%B0%D9%83%D8%B1%D8%A9%29%20350%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D8%A3%D9%88%20%D8%A8%D8%A7%D9%82%D8%A9%202%20%28%D8%A7%D9%84%D8%B5%D9%81%20%D9%83%D8%A7%D9%85%D9%84%29%20950%20%D8%AC%D9%86%D9%8A%D9%87%20%E2%80%94%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%D8%A7%D9%84%D8%A3%D9%88%D9%84."><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:5px"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.07 8.24z"/></svg>اطلب الباقة على واتساب — 01212166281</a><a class="order-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSfULBdMVRKWTS0Sc2tz3l7RHWmUjPf2ckgfMSc6spDmqNr6YQ/viewform" target="_blank" rel="noopener">أو اطلب من الفورم (من غير واتساب)</a></div>
   </div>
 </section>
@@ -202,7 +215,7 @@
         <p class="gs-p">تانية ثانوي الترم الثاني، مقسوم وحدات ودروس بالاسم. تفتح صفحة الدرس وتشوف إيه اللي جواه قبل ما تطلب.</p>
         <div class="gs-stats"><div><b data-count="4">4</b><i>وحدات</i></div><div><b data-count="16">16</b><i>دروس</i></div></div>
         <div class="gs-chips"><span class="chip chip-on" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</span></div>
-        <div class="order-stack"><a  class="btn btn-gold btn-wa"  href="https://wa.me/201212166281?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A7%D8%B7%D9%81%20%D8%A8%D9%84%D8%A8%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A5%D9%85%D8%AA%D9%89%20%D9%8A%D9%81%D8%AA%D8%AD%20%D8%AD%D8%AC%D8%B2%20%D9%85%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%D8%A7%D9%84%D8%AA%D8%A7%D9%86%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D9%81%3A%20%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:5px"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.07 8.24z"/></svg>اطلب تانية ثانوي على واتساب</a><a class="order-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSfULBdMVRKWTS0Sc2tz3l7RHWmUjPf2ckgfMSc6spDmqNr6YQ/viewform" target="_blank" rel="noopener">أو اطلب من الفورم (من غير واتساب)</a></div>
+        <div class="order-stack"><a class="btn btn-gold btn-wa" data-ev="term2-book" href="https://wa.me/201212166281?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A7%D8%B7%D9%81%20%D8%A8%D9%84%D8%A8%D9%84%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A7%D9%84%D8%AA%D8%B1%D9%85%20%D8%A7%D9%84%D8%AA%D8%A7%D9%86%D9%8A%20%E2%80%94%20%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:5px"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.07 8.24z"/></svg>احجز الترم التاني</a><a class="order-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSfULBdMVRKWTS0Sc2tz3l7RHWmUjPf2ckgfMSc6spDmqNr6YQ/viewform" target="_blank" rel="noopener">أو اطلب من الفورم (من غير واتساب)</a></div>
         <a class="btn btn-ghost" href="/index.html#/p/g11">معاينة الدرس الأول</a>
       </div>
     </aside>
@@ -215,7 +228,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/1">مصر منذ الفتح الإسلامي حتى قيام الدول المستقلة <span class="tag-free">الوحدة الأولى مجانًا</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/1/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/1">افتح الدرس مجانًا</a>
@@ -226,7 +239,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/2">مصر في عصر الطولونيين والإخشيديين <span class="tag-free">مجاني</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/2/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/2">افتح الدرس مجانًا</a>
@@ -237,7 +250,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/3">مصر في عصر الفاطميين <span class="tag-free">مجاني</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/3/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/3">افتح الدرس مجانًا</a>
@@ -248,7 +261,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/4">مصر في عصر الأيوبيين والمماليك <span class="tag-free">مجاني</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/4/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/4">افتح الدرس مجانًا</a>
@@ -262,7 +275,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/5">النظام السياسي والإداري</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/5/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/5">شوف الدرس</a>
@@ -273,7 +286,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/6">النظام المالي</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/6/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/6">شوف الدرس</a>
@@ -284,7 +297,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/7">الحياة الاقتصادية والاجتماعية</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/7/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/7">شوف الدرس</a>
@@ -295,7 +308,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/8">الحياة العلمية والفنون والعمارة</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/8/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/8">شوف الدرس</a>
@@ -312,7 +325,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/9">ماهية التنمية الاقتصادية <span class="tag-free">مجاني</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/9/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/9">افتح الدرس مجانًا</a>
@@ -323,7 +336,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/10">التنمية الزراعية والحيوانية <span class="tag-free">مجاني</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/10/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/10">افتح الدرس مجانًا</a>
@@ -334,7 +347,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/11">التنمية الصناعية <span class="tag-free">مجاني</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/11/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/11">افتح الدرس مجانًا</a>
@@ -345,7 +358,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/12">التنمية السياحية <span class="tag-free">مجاني</span></a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/12/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-gold btn-xs" href="/index.html#/l/g11/12">افتح الدرس مجانًا</a>
@@ -359,7 +372,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/13">ماهية التنمية البشرية</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/13/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/13">شوف الدرس</a>
@@ -370,7 +383,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/14">مؤشرات التنمية البشرية</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/14/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/14">شوف الدرس</a>
@@ -381,7 +394,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/15">نماذج تنموية رائدة</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/15/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/15">شوف الدرس</a>
@@ -392,7 +405,7 @@
   <div class="lbody">
     <a class="lname" href="/index.html#/l/g11/16">مستقبل التنمية في الوطن العربي</a>
     <div class="chips"><a class="chip chip-on" href="/index.html#/l/g11/16/booklet" title="صفحات كتاب الوزارة زي ما هي، وشرح جانبها">بوكليت الشرح</a></div>
-    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه</div>
+    <div class="lprice">باقة 1 — <b>350</b> جنيه · باقة 2 — <b>950</b> جنيه — الترم الأول</div>
   </div>
   <div class="lacts">
   <a class="btn btn-ghost btn-xs" href="/index.html#/l/g11/16">شوف الدرس</a>
