@@ -1,3 +1,6 @@
+/* خطوط محلية — subset عربي + لاتيني + أرقام + ترقيم، خط متغيّر لكل عائلة */
+@font-face{font-family:'Noto Sans Arabic';font-style:normal;font-weight:400 800;font-display:swap;src:url('/assets/fonts/noto-sans-arabic.woff2') format('woff2')}
+@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:400 900;font-display:swap;src:url('/assets/fonts/noto-kufi-arabic.woff2') format('woff2')}
 :root{
   --navy:#081A30; --navy2:#0D2746; --navy3:#12325A;
   --gold:#C9A44C; --gold-l:#E6CC8A; --gold-d:#A8842F;
