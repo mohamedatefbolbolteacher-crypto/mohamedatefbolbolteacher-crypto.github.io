@@ -13,4 +13,72 @@
 </script>
 </head><body style="font-family:system-ui,sans-serif;text-align:center;padding:48px">
 <p><a href="/">الرئيسية — دار بلبل</a></p>
+<script>
+(function(){
+  var KEY='db-pwa-hide';
+  var bar=document.getElementById('pwaBar'), btn=document.getElementById('pwaBtn'), txt=document.getElementById('pwaTxt'),
+      cl=document.getElementById('pwaClose');
+  function standalone(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function hideAll(){ bar.hidden=true; }
+  if (standalone()) { hideAll(); } else if (localStorage.getItem(KEY) === '1') { hideAll(); }
+  if (cl) cl.addEventListener('click', function(){ bar.hidden=true; try{localStorage.setItem(KEY,'1');}catch(e){} });
+
+  // تسجيل الـservice worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/sw.js', {scope:'/'}).then(function(reg){
+        reg.addEventListener('updatefound', function(){
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function(){
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              txt.textContent = 'فيه تحديث — دوس للتحديث';
+              bar.hidden=false;
+              btn.onclick = function(){ nw.postMessage('skip-waiting'); location.reload(); };
+            }
+          });
+        });
+      }).catch(function(){});
+      var reloaded=false;
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if (reloaded) return; reloaded=true; /* الصفحة اتحدثت في الخلفية */
+      });
+    });
+  }
+
+  // زر التثبيت
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e;
+    if (!standalone() && localStorage.getItem(KEY) !== '1' && deferred) {
+      var shown=false;
+      var show=function(){
+        if (shown) return; shown=true;
+        bar.hidden=false;
+        setTimeout(function(){ bar.hidden = true; }, 15000);
+      };
+      var onScroll=function(){
+        if ((window.scrollY || window.pageYOffset || 0) > 700) {
+          window.removeEventListener('scroll', onScroll);
+          show();
+        }
+      };
+      if ((window.scrollY || window.pageYOffset || 0) > 700) { show(); }
+      else { window.addEventListener('scroll', onScroll, {passive:true}); }
+    }
+  });
+  btn.addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(choice){
+      if (choice && choice.outcome === 'accepted') { bar.hidden=true; }
+      deferred=null;
+    });
+  });
+  window.addEventListener('appinstalled', function(){ bar.hidden=true; try{localStorage.setItem(KEY,'1');}catch(e){} });
+
+})();
+</script>
 </body></html>
